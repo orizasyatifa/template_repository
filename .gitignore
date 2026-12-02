@@ -4,7 +4,7 @@
 .Ruserdata
 .DS_Store
 ._*
-*_cache/
+*_cache/i
 .quarto/
 _site/
 _book/
