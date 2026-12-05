@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Oriza Syatifa">
+<meta name="dcterms.date" content="2026-11-28">
+<meta name="description" content="Catatan belajar statistika dan sains data karya Oriza Syatifa.">
+
+<title>Praktikum Statistika — Oriza Syatifa</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/bab-1.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="author" content="Oriza Syatifa">
+
+
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root {
+  --page: #0c1020;
+  --paper: rgba(22, 27, 48, .92);
+  --ink: #f4f3ff;
+  --muted: #b7bdd3;
+  --line: rgba(207, 213, 255, .16);
+  --green: #83e2c5;
+  --green-dark: #b2f3df;
+  --mint: rgba(103, 216, 184, .14);
+  --lilac: rgba(179, 147, 245, .17);
+  --coral: #ff928b;
+  --blue: #9eafff;
+  --purple: #b294f7;
+  --gold: #ffd27b;
+  --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 88% 2%, rgba(91, 67, 174, .29), transparent 34rem),
+    radial-gradient(ellipse at 8% 48%, rgba(34, 127, 135, .17), transparent 30rem),
+    radial-gradient(ellipse at 92% 78%, rgba(171, 75, 120, .17), transparent 30rem),
+    var(--page);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.75;
+}
+
+a { color: var(--green); text-underline-offset: .2em; }
+a:hover { color: var(--green-dark); }
+#quarto-header .quarto-secondary-nav {
+  background: rgba(255, 254, 250, .88);
+  border-bottom: 1px solid rgba(228, 233, 227, .85);
+  backdrop-filter: blur(14px);
+}
+#quarto-sidebar {
+  background: rgba(255, 254, 250, .78);
+  border-right: 1px solid var(--line);
+}
+.sidebar-title a { color: var(--green-dark); font-weight: 750; letter-spacing: -.03em; }
+.sidebar-link { border-radius: 10px; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
+.sidebar-link:hover { background: var(--mint); transform: translateX(3px); }
+.sidebar-link.active { background: var(--mint); color: var(--green-dark); font-weight: 650; }
+
+#quarto-document-content { max-width: 930px; }
+#title-block-header {
+  position: relative;
+  overflow: hidden;
+  margin: clamp(2rem, 5vw, 4.5rem) 0 2.5rem;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 81% 18%, rgba(254, 211, 187, .48), transparent 13rem),
+    radial-gradient(circle at 96% 76%, rgba(189, 199, 247, .4), transparent 18rem),
+    linear-gradient(135deg, #fffefa 9%, #f6f7ef 58%, #fbf0ef 100%);
+  box-shadow: var(--shadow);
+}
+#title-block-header::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #5fb99c, #84a1e7, #c779b2, #ed8674, #f0bf62);
+  background-size: 220% 100%;
+  content: "";
+  animation: color-ribbon 12s ease-in-out infinite alternate;
+}
+#title-block-header::after {
+  position: absolute;
+  right: -3.2rem;
+  bottom: -6.5rem;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgba(36, 92, 74, .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5rem rgba(36, 92, 74, .035), 0 0 0 3rem rgba(36, 92, 74, .025);
+  content: "";
+  pointer-events: none;
+}
+#title-block-header .hero-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+  align-items: center;
+  gap: clamp(.5rem, 3vw, 2rem);
+}
+#title-block-header .hero-copy { position: relative; z-index: 1; }
+#title-block-header .quarto-title { position: relative; z-index: 1; }
+#title-block-header .quarto-title::before {
+  display: block;
+  margin-bottom: 1.15rem;
+  color: var(--green);
+  content: "CATATAN BELAJAR  /  SAINS DATA";
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .16em;
+}
+#title-block-header h1.title {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+.title-accent {
+  background: linear-gradient(95deg, #df6e76 4%, #a66caf 53%, #5d77cb 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#title-block-header .description {
+  max-width: 39rem;
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.8vw, 1.14rem);
+  line-height: 1.75;
+}
+.hero-byline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-top: 2rem;
+}
+.hero-byline-label { color: var(--muted); font-size: .82rem; }
+.hero-author {
+  display: inline-block;
+  background: linear-gradient(95deg, #245c4a, #7867bd 65%, #ca6f82);
+  background-clip: text;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  animation: name-arrive .9s cubic-bezier(.2, .75, .25, 1) both;
+  -webkit-text-fill-color: transparent;
+}
+.hero-author::after {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: .1rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #76a78d, #d6bde9);
+  content: "";
+  transform: scaleX(.18);
+  transform-origin: left;
+  animation: name-underline 1s .35s cubic-bezier(.2, .75, .25, 1) forwards;
+}
+.hero-date {
+  padding-left: 1rem;
+  border-left: 1px solid #d5ddd5;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.hero-cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1.7rem;
+  padding: .78rem 1.1rem;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.hero-cta:hover {
+  background: var(--green-dark);
+  box-shadow: 0 8px 20px rgba(36, 92, 74, .18);
+  color: white;
+  transform: translateY(-2px);
+}
+.hero-cta span { display: inline-block; transition: transform .24s ease; }
+.hero-cta:hover span { transform: translateX(4px); }
+.hero-art {
+  position: relative;
+  display: grid;
+  min-height: 330px;
+  place-items: center;
+  perspective: 1000px;
+  isolation: isolate;
+}
+.hero-art::before {
+  position: absolute;
+  width: 235px;
+  height: 235px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 185, 164, .44), rgba(220, 218, 248, .2) 55%, transparent 72%);
+  content: "";
+  filter: blur(2px);
+  animation: halo-breathe 6s ease-in-out infinite;
+}
+.hero-orbit {
+  position: absolute;
+  width: 270px;
+  height: 165px;
+  border: 1px solid rgba(112, 132, 223, .34);
+  border-radius: 50%;
+  transform: rotate(-24deg) rotateX(66deg);
+  animation: orbit-turn 24s linear infinite;
+}
+.hero-orbit::after {
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  width: 11px;
+  height: 11px;
+  border: 3px solid #fffefa;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(237, 120, 111, .14);
+  content: "";
+}
+.hero-orbit-two {
+  width: 225px;
+  height: 215px;
+  border-color: rgba(36, 92, 74, .22);
+  transform: rotate(38deg) rotateX(67deg);
+  animation-direction: reverse;
+}
+.hero-book-float {
+  position: relative;
+  z-index: 1;
+  width: 180px;
+  height: 230px;
+  transform-style: preserve-3d;
+  animation: book-hover 6s ease-in-out infinite;
+}
+.hero-book {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--book-tilt-x, -8deg)) rotateY(var(--book-tilt-y, -25deg));
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2, .7, .25, 1);
+}
+.book-front, .book-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px 13px 13px 5px;
+  backface-visibility: hidden;
+}
+.book-front {
+  overflow: hidden;
+  padding: 1.1rem 1rem 1rem 1.2rem;
+  background:
+    radial-gradient(circle at 85% 13%, rgba(255, 255, 255, .28), transparent 5.2rem),
+    linear-gradient(150deg, #ef8978 0%, #d76682 48%, #7769bd 100%);
+  box-shadow: inset 7px 0 0 rgba(101, 46, 96, .18), 18px 22px 32px rgba(50, 42, 91, .21);
+  color: #fffefa;
+  transform: translateZ(14px);
+}
+.book-back {
+  background: #315b77;
+  transform: translateZ(-14px);
+}
+.book-pages {
+  position: absolute;
+  top: 6px;
+  left: 100%;
+  width: 28px;
+  height: calc(100% - 12px);
+  border-radius: 0 7px 7px 0;
+  background: repeating-linear-gradient(to bottom, #fffdf6 0 3px, #e5ddcf 4px 5px);
+  transform: rotateY(90deg) translateX(-14px);
+  transform-origin: left center;
+}
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: -28px;
+  width: 28px;
+  height: 100%;
+  border-radius: 7px 0 0 7px;
+  background: linear-gradient(90deg, #765497, #aa5e83);
+  transform: rotateY(-90deg) translateX(14px);
+  transform-origin: right center;
+}
+.book-kicker {
+  display: block;
+  margin-bottom: 1.6rem;
+  font-size: .56rem;
+  font-weight: 750;
+  letter-spacing: .16em;
+}
+.book-title {
+  display: block;
+  max-width: 7ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+.book-chart {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 35px;
+  margin-top: 1.15rem;
+}
+.book-chart span {
+  width: 9px;
+  height: var(--bar-height);
+  border-radius: 4px 4px 1px 1px;
+  background: rgba(255, 255, 255, .8);
+  transform: scaleY(.55);
+  transform-origin: bottom;
+  animation: chart-rise 2.8s cubic-bezier(.2, .7, .25, 1) infinite alternate;
+}
+.book-chart span:nth-child(2) { animation-delay: .18s; }
+.book-chart span:nth-child(3) { animation-delay: .36s; }
+.book-chart span:nth-child(4) { animation-delay: .54s; }
+.book-chart span:nth-child(5) { animation-delay: .72s; }
+.book-note {
+  display: block;
+  margin-top: .65rem;
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero-data-chip {
+  position: absolute;
+  z-index: 2;
+  padding: .55rem .8rem;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 13px;
+  background: rgba(255, 254, 250, .85);
+  box-shadow: 0 9px 24px rgba(48, 53, 87, .1);
+  color: var(--ink);
+  font-size: .7rem;
+  line-height: 1.35;
+  backdrop-filter: blur(10px);
+  animation: chip-drift 5s ease-in-out infinite;
+}
+.hero-data-chip strong { display: block; color: var(--green-dark); font-size: .9rem; }
+.hero-data-chip-one { top: 17%; left: 0; transform: rotate(-5deg); }
+.hero-data-chip-two { right: 0; bottom: 17%; animation-delay: -2.2s; transform: rotate(4deg); }
+.book-shadow {
+  position: absolute;
+  right: 8%;
+  bottom: -19px;
+  left: 8%;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(48, 53, 87, .19);
+  filter: blur(11px);
+  animation: shadow-breathe 6s ease-in-out infinite;
+}
+
+#kata-pengantar > h1 {
+  margin: 0 0 1.25rem;
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+#kata-pengantar > p:first-of-type {
+  margin: 0 0 2rem;
+  padding: clamp(.8rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 12px 35px rgba(34, 57, 47, .055);
+  text-align: center;
+  transition: box-shadow .35s ease, translate .35s ease;
+}
+#kata-pengantar > p:first-of-type:hover { box-shadow: 0 18px 42px rgba(34, 57, 47, .11); translate: 0 -3px; }
+#kata-pengantar > p:first-of-type.cover-missing {
+  display: grid;
+  min-height: 300px;
+  place-items: center;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(196, 221, 193, .34), transparent 12rem),
+    #e9eee5;
+}
+#kata-pengantar > p:first-of-type.cover-missing::before {
+  display: grid;
+  width: min(100%, 560px);
+  min-height: 260px;
+  box-sizing: border-box;
+  align-content: center;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(208, 227, 192, .28), transparent 10rem),
+    linear-gradient(135deg, #173f34, #2b6650);
+  box-shadow: 0 16px 34px rgba(29, 41, 38, .2);
+  color: #fffefa;
+  content: "PRAKTIKUM\A STATISTIKA\A Catatan belajar sains data dengan R";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 5vw, 2.4rem);
+  line-height: 1.35;
+  text-align: left;
+  white-space: pre-line;
+}
+.quarto-cover-image {
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 12px 28px rgba(29, 41, 38, .14);
+  transition: transform .45s cubic-bezier(.2, .7, .25, 1), box-shadow .45s ease;
+}
+.quarto-cover-image:hover { box-shadow: 0 18px 35px rgba(29, 41, 38, .2); transform: scale(1.015) rotate(-.4deg); }
+#kata-pengantar > p:not(:first-of-type) { max-width: 72ch; }
+#kata-pengantar > p:nth-of-type(2) { font-size: 1.08rem; }
+#kata-pengantar > p:nth-of-type(2)::first-letter {
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4em;
+  line-height: .8;
+}
+#penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran {
+  margin-top: 3rem;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 12px 35px rgba(34, 57, 47, .045);
+}
+#penulis {
+  border-top: 3px solid #77b89c;
+  background: radial-gradient(circle at 100% 0%, rgba(199, 236, 218, .48), transparent 16rem), var(--paper);
+}
+#kampus-itsb { border-top: 3px solid var(--coral); background: linear-gradient(145deg, #fffefa, #f8f2f8); }
+#ucapan-terima-kasih {
+  border-top: 3px solid #e8bb67;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 233, 190, .4), transparent 16rem), var(--paper);
+}
+#masukan-saran {
+  border-top: 3px solid #8190df;
+  background: radial-gradient(circle at 100% 0%, rgba(217, 221, 255, .48), transparent 16rem), var(--paper);
+}
+#penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran {
+  transition: translate .35s cubic-bezier(.2, .7, .25, 1), box-shadow .35s ease, border-color .35s ease;
+}
+#penulis:hover, #kampus-itsb:hover, #ucapan-terima-kasih:hover, #masukan-saran:hover {
+  box-shadow: 0 20px 46px rgba(34, 57, 47, .11);
+  translate: 0 -4px;
+}
+#penulis h2, #kampus-itsb h2, #ucapan-terima-kasih h2, #masukan-saran h2 {
+  margin-top: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+#penulis h2::before, #kampus-itsb h2::before, #ucapan-terima-kasih h2::before, #masukan-saran h2::before {
+  display: inline-block;
+  width: .56rem;
+  height: .56rem;
+  margin: 0 .65rem .12rem 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--purple));
+  box-shadow: 0 0 0 5px rgba(120, 103, 189, .1);
+  content: "";
+}
+.author-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+.author-card figure { position: relative; margin: 0; }
+.author-card figure.image-missing::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 150px;
+  height: 175px;
+  place-items: center;
+  border: 5px solid white;
+  border-radius: 80px 80px 24px 24px;
+  background: linear-gradient(145deg, #e5f1e9, #eee9f8);
+  box-shadow: 0 10px 24px rgba(29, 41, 38, .12);
+  color: var(--green-dark);
+  content: "OS";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.author-card .author-portrait {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 150px !important;
+  height: 175px;
+  border: 5px solid white;
+  border-radius: 80px 80px 24px 24px;
+  background: var(--lilac);
+  box-shadow: 0 10px 24px rgba(29, 41, 38, .12);
+  object-fit: cover;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.author-card .author-portrait:hover { box-shadow: 0 16px 30px rgba(29, 41, 38, .16); transform: translateY(-4px) rotate(-1deg); }
+.author-card figcaption { margin-top: .5rem; color: var(--muted); font-size: .75rem; text-align: center; }
+.author-name-link {
+  color: var(--green-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.author-bio { margin: .55rem 0 0; color: var(--muted); }
+.social-link {
+  display: inline-flex;
+  margin-top: .8rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f8faf6;
+  font-size: .82rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease, translate .2s ease, box-shadow .2s ease;
+}
+.social-link:hover { border-color: #b7cdbd; background: var(--mint); box-shadow: 0 6px 15px rgba(36, 92, 74, .1); translate: 0 -2px; }
+.campus-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, .85fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: stretch;
+}
+.campus-illustration-link {
+  position: relative;
+  display: block;
+  min-height: 280px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 78% 17%, rgba(255, 255, 255, .8) 0 2.2rem, transparent 2.3rem),
+    linear-gradient(145deg, #d6edf0, #f8d8cb 53%, #dedaf5);
+  box-shadow: 0 14px 30px rgba(40, 54, 72, .12);
+  isolation: isolate;
+}
+.campus-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 900px;
+}
+.campus-ground {
+  position: absolute;
+  right: 7%;
+  bottom: 20%;
+  left: 7%;
+  height: 90px;
+  border: 1px solid rgba(48, 101, 82, .16);
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(111, 176, 138, .48), rgba(214, 230, 178, .78));
+  box-shadow: 0 18px 22px rgba(50, 84, 74, .13);
+  transform: rotateX(62deg) rotateZ(-8deg);
+}
+.campus-building-model {
+  position: absolute;
+  bottom: 27%;
+  left: 24%;
+  width: 190px;
+  height: 112px;
+  transform: rotateX(-4deg) rotateY(-25deg);
+  transform-style: preserve-3d;
+  animation: campus-hover 7s ease-in-out infinite;
+}
+.campus-building-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .5rem;
+  border: 1px solid rgba(87, 94, 126, .16);
+  background: linear-gradient(145deg, #fffdfa, #e7e8f4);
+  box-shadow: inset 0 9px 0 #f1a08a, 0 12px 24px rgba(45, 50, 89, .14);
+  transform: translateZ(22px);
+}
+.campus-building-front strong {
+  align-self: flex-start;
+  color: #53609e;
+  font-size: .55rem;
+  letter-spacing: .14em;
+}
+.campus-window-grid span { animation: window-glint 3.2s ease-in-out infinite alternate; }
+.campus-window-grid span:nth-child(2n) { animation-delay: .65s; }
+.campus-window-grid span:nth-child(3n) { animation-delay: 1.15s; }
+.campus-building-side {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 44px;
+  height: 112px;
+  border-left: 1px solid rgba(43, 62, 89, .16);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 22px, rgba(111, 132, 192, .58) 23px 34px, transparent 35px 48px),
+    linear-gradient(100deg, #7d8fbc, #586d9d);
+  transform: rotateY(90deg) translateX(-22px);
+  transform-origin: left center;
+}
+.campus-building-roof {
+  position: absolute;
+  top: -10px;
+  left: -7px;
+  width: calc(100% + 14px);
+  height: 11px;
+  border-radius: 4px 4px 0 0;
+  background: #e8796f;
+  transform: translateZ(22px);
+}
+.campus-window-grid {
+  display: grid;
+  width: 82%;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  align-content: center;
+  padding: .5rem 0 .1rem;
+}
+.campus-window-grid span {
+  min-height: 13px;
+  border: 1px solid rgba(72, 92, 142, .16);
+  border-radius: 2px;
+  background: linear-gradient(145deg, #94cbd0, #7084bd);
+  box-shadow: inset 2px 0 rgba(255, 255, 255, .5);
+}
+.campus-building-small {
+  position: absolute;
+  bottom: 26%;
+  left: 13%;
+  width: 82px;
+  height: 68px;
+  border-top: 7px solid #e8ad61;
+  background: linear-gradient(145deg, #fffefa, #d7e5df);
+  box-shadow: 0 10px 20px rgba(45, 50, 89, .12);
+  transform: rotateY(-20deg) translateZ(8px);
+}
+.campus-building-small::before {
+  position: absolute;
+  inset: 14px 9px 8px;
+  background: repeating-linear-gradient(90deg, #8cbfc2 0 11px, transparent 11px 18px);
+  content: "";
+}
+.campus-tree {
+  position: absolute;
+  bottom: 24%;
+  left: 73%;
+  width: 11px;
+  height: 35px;
+  border-radius: 5px;
+  background: #8c644f;
+}
+.campus-tree::before {
+  position: absolute;
+  top: -21px;
+  left: -12px;
+  width: 35px;
+  height: 35px;
+  border: 4px solid rgba(255, 255, 255, .64);
+  border-radius: 50%;
+  background: linear-gradient(140deg, #69ad83, #317a69);
+  box-shadow: 0 7px 12px rgba(40, 86, 67, .18);
+  content: "";
+}
+.campus-pin {
+  position: absolute;
+  top: 13%;
+  right: 18%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 4px solid rgba(255, 255, 255, .88);
+  border-radius: 50% 50% 50% 8px;
+  background: #e97870;
+  box-shadow: 0 9px 18px rgba(147, 70, 91, .26);
+  color: white;
+  font-size: .63rem;
+  font-weight: 800;
+  transform: rotate(-45deg);
+  animation: pin-pulse 3s ease-in-out infinite;
+}
+.campus-pin span { transform: rotate(45deg); }
+.campus-art-caption {
+  position: absolute;
+  z-index: 1;
+  right: 1.1rem;
+  bottom: 1rem;
+  left: 1.1rem;
+  color: #344840;
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+.campus-illustration-link:hover .campus-building-model { translate: 0 -5px; }
+.campus-illustration-link:hover .campus-pin { background: #d65e69; }
+.campus-illustration-note {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 2.7rem;
+  color: rgba(36, 55, 50, .72);
+  font-size: .68rem;
+}
+.campus-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .85rem;
+}
+.itsb-brand-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .8rem;
+  border: 1px solid #e8e4ed;
+  border-radius: 14px;
+  background: #fff;
+}
+.itsb-brand-card.logo-missing::before {
+  display: grid;
+  width: 112px;
+  height: 54px;
+  flex: 0 0 112px;
+  place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #e8f2e9, #eee9f8);
+  color: var(--green-dark);
+  content: "ITSB";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.itsb-logo {
+  display: block;
+  width: 112px;
+  height: auto;
+  max-height: 54px;
+  object-fit: contain;
+}
+.itsb-brand-copy { color: var(--muted); font-size: .76rem; line-height: 1.45; }
+.itsb-brand-copy strong { display: block; color: var(--green-dark); font-size: .88rem; }
+.campus-address {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e8f2e9, #f5e9f2);
+  color: #43514c;
+  font-size: .88rem;
+}
+.campus-address strong { display: block; margin-bottom: .2rem; color: var(--ink); }
+.campus-map-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: .35rem;
+  padding: .65rem .9rem;
+  border-radius: 999px;
+  background: #5b65b4;
+  color: white;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.campus-map-link:hover { background: #404b98; box-shadow: 0 8px 18px rgba(64, 75, 152, .2); color: white; transform: translateY(-2px); }
+.image-credit { margin: 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+.image-credit a { color: inherit; }
+#ucapan-terima-kasih ul { padding-left: 1.25rem; }
+#ucapan-terima-kasih li { padding: .28rem 0 .28rem .25rem; }
+#masukan-saran > p:last-child {
+  display: inline-block;
+  margin: .4rem 0 0;
+  padding: .75rem 1rem;
+  border-radius: 12px;
+  background: var(--mint);
+}
+#masukan-saran > p:last-child a { font-weight: 650; }
+.page-navigation { margin-top: 2rem; }
+.page-navigation .pagination-link {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.page-navigation .pagination-link:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+@keyframes name-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes name-underline {
+  to { transform: scaleX(1); }
+}
+@keyframes color-ribbon {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes orbit-turn {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes book-hover {
+  0%, 100% { transform: translateY(0) rotateZ(-1deg); }
+  50% { transform: translateY(-11px) rotateZ(1deg); }
+}
+@keyframes halo-breathe {
+  0%, 100% { opacity: .7; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes chip-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes shadow-breathe {
+  0%, 100% { opacity: .75; scale: 1; }
+  50% { opacity: .46; scale: .86; }
+}
+@keyframes campus-hover {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes pin-pulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.08; }
+}
+@keyframes chart-rise {
+  from { transform: scaleY(.55); opacity: .65; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes window-glint {
+  from { filter: brightness(.9); }
+  to { filter: brightness(1.22); }
+}
+@keyframes section-arrive {
+  0% {
+    opacity: 0;
+    filter: blur(8px) brightness(1.18);
+    transform: perspective(1200px) translate3d(0, 48px, -90px) rotateX(10deg) scale(.96);
+  }
+  70% {
+    opacity: 1;
+    filter: blur(0) brightness(1.04);
+    transform: perspective(1200px) translate3d(0, -4px, 0) rotateX(-1deg) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0) scale(1);
+  }
+}
+html.has-reveal .reveal:not(.is-visible) {
+  opacity: 0;
+  filter: blur(6px);
+  transform: perspective(1200px) translate3d(0, 28px, -50px) rotateX(5deg) scale(.98);
+}
+.reveal.is-visible {
+  animation: section-arrive .85s cubic-bezier(.16, 1, .3, 1) both;
+  transform-origin: center top;
+}
+
+@media (max-width: 700px) {
+  #title-block-header { margin-top: 1.25rem; padding: 2rem 1.4rem; border-radius: 22px; }
+  #title-block-header .hero-layout { grid-template-columns: 1fr; }
+  .hero-art { min-height: 290px; margin-top: .5rem; }
+  .hero-data-chip-one { left: 5%; }
+  .hero-data-chip-two { right: 5%; }
+  #title-block-header h1.title { font-size: clamp(2.65rem, 14vw, 4rem); }
+  .hero-date { padding-left: 0; border-left: 0; }
+  .author-card { grid-template-columns: 1fr; gap: 1rem; }
+  .author-card figure { justify-self: start; }
+  .author-card .author-portrait { width: 130px !important; height: 150px; }
+  .campus-layout { grid-template-columns: 1fr; }
+  .campus-illustration-link { min-height: 240px; }
+  .campus-building-model { left: 27%; transform: scale(.85) rotateX(-4deg) rotateY(-25deg); }
+  .campus-building-small { left: 13%; }
+  .campus-tree { left: 76%; }
+  .campus-pin { right: 12%; }
+  .itsb-brand-card { align-items: flex-start; }
+  #penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran { margin-top: 1.5rem; border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html.has-reveal .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .hero-book-float, .hero-art::before, .hero-data-chip, .book-shadow, .campus-building-model, .campus-pin { animation: none !important; }
+}
+
+#quarto-content, .quarto-container, main.content { background: transparent; }
+#quarto-header .quarto-secondary-nav {
+  border-bottom-color: var(--line);
+  background: rgba(12, 16, 32, .82);
+}
+#quarto-sidebar, #quarto-margin-sidebar {
+  border-color: var(--line);
+  background: rgba(14, 18, 37, .88);
+  color: var(--ink);
+}
+#quarto-sidebar { box-shadow: 12px 0 42px rgba(0, 0, 0, .13); }
+#quarto-sidebar a, #TOC a { color: #cbd1e7; }
+#quarto-sidebar .sidebar-title a { color: #a4f0d7; }
+#quarto-sidebar .sidebar-link:hover, #quarto-sidebar .sidebar-link.active {
+  background: linear-gradient(100deg, rgba(97, 215, 187, .16), rgba(160, 130, 231, .14));
+  color: #fff;
+}
+#TOC h2, #TOC .toc-actions a { color: #f0edff; }
+#title-block-header {
+  margin-bottom: 1.15rem;
+  border-color: rgba(203, 192, 255, .16);
+  background:
+    radial-gradient(circle at 82% 17%, rgba(234, 117, 153, .24), transparent 14rem),
+    radial-gradient(circle at 95% 78%, rgba(108, 121, 229, .3), transparent 18rem),
+    radial-gradient(circle at 20% 100%, rgba(55, 188, 165, .14), transparent 21rem),
+    linear-gradient(135deg, #151a32 5%, #1b2041 58%, #241b3c 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35), inset 0 1px rgba(255, 255, 255, .08);
+}
+#title-block-header::after {
+  border-color: rgba(168, 151, 246, .22);
+  box-shadow: 0 0 0 1.5rem rgba(168, 151, 246, .045), 0 0 0 3rem rgba(237, 120, 171, .035);
+}
+#title-block-header h1.title { color: #f8f6ff; }
+.hero-author {
+  background: linear-gradient(95deg, #9cf2d5, #c0a3ff 65%, #ff9a9b);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-author::after { background: linear-gradient(90deg, #72e0c3, #aa8af0, #ff938e); }
+.hero-byline-label, .hero-date, #title-block-header .description { color: #c0c5d9; }
+.hero-date { border-color: rgba(222, 225, 255, .24); }
+.hero-cta {
+  border-color: transparent;
+  background: linear-gradient(105deg, #38a98e, #6476d8 55%, #a05bad);
+  box-shadow: 0 12px 28px rgba(86, 101, 207, .25);
+}
+.hero-cta:hover {
+  background: linear-gradient(105deg, #49c1a2, #7888ed 55%, #b269c0);
+  box-shadow: 0 15px 34px rgba(111, 116, 225, .34);
+}
+.hero-art::before {
+  background: radial-gradient(circle, rgba(255, 151, 164, .27), rgba(141, 128, 241, .2) 53%, transparent 72%);
+}
+.hero-orbit { border-color: rgba(170, 166, 255, .52); }
+.hero-orbit-two { border-color: rgba(113, 226, 204, .4); }
+.hero-orbit::after { background: #ff9a8f; }
+.hero-data-chip {
+  border-color: rgba(220, 218, 255, .2);
+  background: rgba(28, 31, 57, .82);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .27);
+  color: #d8d9ed;
+}
+.hero-data-chip strong { color: #a9f0d9; }
+#kata-pengantar > h1 { color: #83e2c5; }
+#kata-pengantar > p:first-of-type {
+  border-color: rgba(202, 196, 255, .16);
+  background: linear-gradient(140deg, rgba(25, 30, 53, .96), rgba(33, 28, 55, .94));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+}
+#kata-pengantar > p:first-of-type.cover-missing {
+  background: linear-gradient(130deg, #171d3a, #272047 58%, #203e4a);
+}
+#kata-pengantar > p:first-of-type.cover-missing::before {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 167, 174, .38), transparent 10rem),
+    linear-gradient(135deg, #243d65, #713c78 58%, #ad5269);
+}
+#kata-pengantar > p:nth-of-type(2)::first-letter { color: #9cdecf; }
+#penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran {
+  border-color: rgba(203, 204, 255, .14);
+  background-color: var(--paper);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .045);
+}
+#penulis {
+  border-top-color: #69d7b4;
+  background-image: radial-gradient(circle at 100% 0%, rgba(87, 206, 166, .16), transparent 18rem), linear-gradient(145deg, #171f35, #171b30);
+}
+#kampus-itsb {
+  border-top-color: #ff8f9c;
+  background-image: radial-gradient(circle at 100% 0%, rgba(180, 118, 231, .21), transparent 19rem), linear-gradient(145deg, #211d3d, #171a31);
+}
+#ucapan-terima-kasih {
+  border-top-color: #f0c56f;
+  background-image: radial-gradient(circle at 100% 0%, rgba(240, 197, 111, .14), transparent 18rem), linear-gradient(145deg, #1d2037, #171a2f);
+}
+#masukan-saran {
+  border-top-color: #91a1ff;
+  background-image: radial-gradient(circle at 100% 0%, rgba(121, 137, 255, .2), transparent 18rem), linear-gradient(145deg, #1d203b, #171a30);
+}
+#penulis:hover, #kampus-itsb:hover, #ucapan-terima-kasih:hover, #masukan-saran:hover {
+  border-color: rgba(181, 169, 255, .28);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .07);
+}
+#penulis h2, #kampus-itsb h2, #ucapan-terima-kasih h2, #masukan-saran h2 { color: #f1efff; }
+.author-name-link { color: #a5eed6; }
+.author-bio, .image-credit { color: #b7bdd3; }
+.social-link {
+  border-color: rgba(145, 226, 202, .23);
+  background: rgba(101, 213, 184, .1);
+  color: #aaf0dc;
+}
+.social-link:hover { border-color: rgba(145, 226, 202, .48); background: rgba(101, 213, 184, .18); }
+.campus-illustration-link {
+  border-color: rgba(225, 219, 255, .18);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+}
+.itsb-brand-card { border-color: rgba(228, 230, 255, .18); }
+.itsb-brand-copy { color: #636b82; }
+.itsb-brand-copy strong { color: #29314a; }
+.campus-address {
+  background: linear-gradient(125deg, rgba(61, 147, 132, .25), rgba(121, 91, 174, .32));
+  color: #d9e3f2;
+}
+.campus-address strong { color: #fff; }
+.campus-map-link { background: linear-gradient(105deg, #4cb89c, #6573d9 62%, #9964bd); }
+.campus-map-link:hover { background: linear-gradient(105deg, #5ed0b2, #7d89ef 62%, #b179d1); }
+.image-credit a { color: #a9c5ff; }
+#masukan-saran > p:last-child {
+  border: 1px solid rgba(146, 161, 255, .21);
+  background: linear-gradient(115deg, rgba(105, 118, 218, .18), rgba(175, 103, 189, .18));
+  color: #e7e5ff;
+}
+.page-navigation .pagination-link {
+  border-color: var(--line);
+  background: rgba(24, 29, 51, .92);
+  color: #e5e3ff;
+}
+.footer, .nav-footer { color: #9da6c0; }
+
+.name-marquee {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2.7rem;
+  padding: .8rem 0;
+  border: 1px solid rgba(221, 204, 255, .22);
+  border-radius: 14px;
+  background: linear-gradient(100deg, #5142a0, #a54f89 48%, #d16d78 78%, #9c5caa);
+  box-shadow: 0 15px 38px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .22);
+}
+.name-marquee::before, .name-marquee::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 5rem;
+  content: "";
+  pointer-events: none;
+}
+.name-marquee::before { left: 0; background: linear-gradient(90deg, #5142a0, transparent); }
+.name-marquee::after { right: 0; background: linear-gradient(270deg, #9c5caa, transparent); }
+.name-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: name-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+.name-marquee:hover .name-marquee-track { animation-play-state: paused; }
+.name-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(1.3rem, 3vw, 2.8rem);
+  padding: 0 clamp(1.3rem, 3vw, 2.8rem);
+  white-space: nowrap;
+}
+.name-marquee-name {
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 14px rgba(32, 19, 62, .35);
+  text-transform: uppercase;
+}
+.name-marquee-detail {
+  color: #ffe5a4;
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+@keyframes name-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-marquee-track { animation: none !important; }
+}
+
+:root {
+  --page: #0d1220;
+  --paper: #141b2a;
+  --ink: #f0eee7;
+  --muted: #aab3c1;
+  --line: rgba(209, 218, 227, .13);
+  --green: #9bd5b5;
+  --green-dark: #b6e5ca;
+  --coral: #df968b;
+  --purple: #a99bd8;
+}
+body {
+  background:
+    linear-gradient(rgba(170, 179, 193, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170, 179, 193, .025) 1px, transparent 1px),
+    var(--page);
+  background-size: 32px 32px;
+}
+#title-block-header {
+  border-color: rgba(209, 218, 227, .14);
+  background: linear-gradient(125deg, #171f30, #1a2030 68%, #242033);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .22);
+}
+#title-block-header::before {
+  height: 2px;
+  background: var(--green);
+  animation: none;
+}
+#title-block-header::after {
+  border-color: rgba(155, 213, 181, .16);
+  box-shadow: 0 0 0 1.5rem rgba(155, 213, 181, .025), 0 0 0 3rem rgba(155, 213, 181, .015);
+}
+#title-block-header .quarto-title::before {
+  content: "JURNAL PRAKTIKUM  /  SAINS DATA · ITSB";
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+#title-block-header .title-accent {
+  background: none;
+  color: var(--green);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-author {
+  background: none;
+  color: var(--green);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-author::after { background: var(--green); }
+.hero-cta {
+  border-color: rgba(155, 213, 181, .35);
+  background: #315d50;
+  box-shadow: none;
+}
+.hero-cta:hover {
+  background: #3d705f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+}
+.hero-art::before { opacity: .5; animation: none; }
+.hero-orbit { animation: none; border-color: rgba(155, 213, 181, .22); }
+.hero-orbit::after { display: none; }
+.hero-orbit-two { opacity: .35; }
+.hero-book-float { animation-duration: 9s; }
+@keyframes book-hover {
+  0%, 100% { transform: translateY(0) rotateZ(-1deg); }
+  50% { transform: translateY(-5px) rotateZ(-1deg); }
+}
+.book-front {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, .09), transparent 44%),
+    linear-gradient(145deg, #a95568, #795777 58%, #4f627d);
+  box-shadow: inset 7px 0 0 rgba(32, 25, 45, .2), 14px 18px 26px rgba(0, 0, 0, .22);
+}
+.book-chart span { animation: none; transform: none; }
+.hero-data-chip {
+  border-color: var(--line);
+  background: #141b2a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+  animation: none;
+  backdrop-filter: none;
+}
+#kata-pengantar > h1 {
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  text-transform: none;
+}
+#kata-pengantar > p:first-of-type {
+  border-color: var(--line);
+  background: #141b2a;
+  box-shadow: none;
+}
+#kata-pengantar > p:first-of-type:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, .16); translate: 0; }
+#penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran {
+  border-color: var(--line);
+  background-color: #141b2a;
+  background-image: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#penulis { border-top-color: #78c5a0; }
+#kampus-itsb { border-top-color: #df968b; }
+#ucapan-terima-kasih { border-top-color: #d7b878; }
+#masukan-saran { border-top-color: #8d9ed1; }
+#penulis:hover, #kampus-itsb:hover, #ucapan-terima-kasih:hover, #masukan-saran:hover {
+  border-color: rgba(155, 213, 181, .28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .2);
+  translate: 0;
+}
+#kata-pengantar { counter-reset: section-index; }
+#penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran { counter-increment: section-index; }
+#penulis h2::before, #kampus-itsb h2::before, #ucapan-terima-kasih h2::before, #masukan-saran h2::before {
+  width: auto;
+  height: auto;
+  margin: 0 .75rem 0 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--green);
+  content: "0" counter(section-index);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  vertical-align: .2em;
+}
+.author-card .author-portrait {
+  border-color: #273448;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+}
+.author-card .author-portrait:hover { box-shadow: 0 12px 25px rgba(0, 0, 0, .28); transform: translateY(-2px); }
+.social-link {
+  border-color: rgba(155, 213, 181, .22);
+  background: rgba(155, 213, 181, .08);
+}
+.campus-address { background: rgba(155, 213, 181, .1); }
+.campus-map-link {
+  background: #315d50;
+  box-shadow: none;
+}
+.campus-map-link:hover { background: #3d705f; box-shadow: none; }
+.name-marquee {
+  border-color: var(--line);
+  border-radius: 10px;
+  background: #141b2a;
+  box-shadow: none;
+}
+.name-marquee::before { background: linear-gradient(90deg, #141b2a, transparent); }
+.name-marquee::after { background: linear-gradient(270deg, #141b2a, transparent); }
+.name-marquee-name {
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  text-transform: none;
+  text-shadow: none;
+}
+.name-marquee-detail {
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .67rem;
+  letter-spacing: .13em;
+}
+.hero-book-toggle {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 180px;
+  height: 230px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-book-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 8px;
+  border-radius: 14px;
+}
+.book-front {
+  overflow: visible;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.2, .7, .25, 1);
+  backface-visibility: visible;
+}
+.book-front::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #886b78, #50445c);
+  color: #eee8db;
+  content: "PRAKTIKUM · ITSB";
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .58rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden;
+}
+.book-spread {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 180px;
+  height: 220px;
+  opacity: 0;
+  transform: translateZ(-1px);
+  transition: opacity .45s ease .18s;
+}
+.book-spread-left, .book-spread-right {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem .85rem;
+  color: #293344;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.book-spread-left {
+  top: 0;
+  left: -176px;
+  width: 176px;
+  height: 100%;
+  border: 1px solid #d6d1c5;
+  border-right-color: #c7c0b1;
+  border-radius: 8px 2px 2px 8px;
+  background: linear-gradient(90deg, #e8e3d7, #f8f4e8 90%, #ddd7ca);
+  box-shadow: -8px 12px 20px rgba(0, 0, 0, .13);
+}
+.book-spread-right {
+  inset: 0;
+  border: 1px solid #d6d1c5;
+  border-radius: 2px 8px 8px 2px;
+  background: linear-gradient(90deg, #e2dccf, #f8f4e8 7%, #f8f4e8);
+  box-shadow: 8px 12px 20px rgba(0, 0, 0, .13);
+}
+.book-spread-left span, .book-spread-right > span {
+  color: #667366;
+  font-size: .48rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.book-spread-left strong {
+  max-width: 10ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.05;
+}
+.book-spread-left p {
+  margin: 0;
+  font-size: .56rem;
+}
+.book-spread-right code {
+  padding: .35rem;
+  border: 1px solid #d8d2c4;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .55);
+  color: #476253;
+  font-size: .62rem;
+}
+.book-spread-chart {
+  display: flex;
+  height: 54px;
+  align-items: end;
+  gap: 5px;
+  padding: 0 .4rem;
+  border-bottom: 1px solid #b9b6aa;
+}
+.book-spread-chart i {
+  flex: 1;
+  height: var(--bar-height);
+  border-radius: 2px 2px 0 0;
+  background: #719b83;
+}
+.hero-book.is-open .book-front { transform: rotateY(-150deg) translateZ(14px); }
+.hero-book.is-open .book-spread { opacity: 1; }
+.hero-book-toggle[aria-expanded="true"] .hero-book-float { animation-play-state: paused; }
+.book-hint {
+  position: absolute;
+  right: 0;
+  bottom: .1rem;
+  left: 0;
+  color: #aab3c1;
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.sampling-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  margin: 2rem 0 2.5rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #141b2a;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+}
+.sampling-lab-kicker, .sample-chart-label {
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .64rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+}
+.sampling-lab h2 {
+  margin: .65rem 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.sampling-lab-copy > p:not(.sample-result) {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.sampling-lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.2rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-size: .72rem;
+}
+.sampling-lab-meta strong {
+  display: block;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .88rem;
+}
+.sample-button {
+  padding: .62rem .9rem;
+  border: 1px solid rgba(155, 213, 181, .3);
+  border-radius: 8px;
+  background: #315d50;
+  color: #f0eee7;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.sample-button:hover { background: #3d705f; transform: translateY(-2px); }
+.sample-button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.sample-result {
+  min-height: 1.5em;
+  margin: .7rem 0 0;
+  color: #c4cbd2;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.sample-chart {
+  position: relative;
+  min-height: 205px;
+  overflow: hidden;
+  padding: 1rem .85rem .65rem;
+  border: 1px solid rgba(209, 218, 227, .12);
+  border-radius: 12px;
+  background: #101725;
+}
+.sample-chart::before {
+  position: absolute;
+  inset: 3rem .85rem 2rem;
+  background: repeating-linear-gradient(to bottom, rgba(170, 179, 193, .1) 0 1px, transparent 1px 35px);
+  content: "";
+  pointer-events: none;
+}
+.sample-chart-label { position: relative; z-index: 1; color: #8995a8; font-size: .56rem; }
+.sample-bars {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 150px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: .55rem;
+  margin-top: .35rem;
+}
+.sample-slot {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 1.1rem 1fr 1rem;
+  justify-items: center;
+  align-items: end;
+}
+.sample-value {
+  color: #e2e8de;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .62rem;
+}
+.sample-bar {
+  width: min(100%, 28px);
+  height: 0;
+  align-self: end;
+  border-radius: 4px 4px 1px 1px;
+  background: linear-gradient(180deg, #a4d8b8, #527e6a);
+  box-shadow: 0 0 18px rgba(155, 213, 181, .13);
+  transition: height .58s cubic-bezier(.2, .7, .25, 1);
+}
+.sample-index {
+  align-self: end;
+  color: #8995a8;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .54rem;
+}
+@media (max-width: 700px) {
+  .sampling-lab { grid-template-columns: 1fr; gap: 1.1rem; }
+  .sample-chart { min-height: 195px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-spread { transition-delay: 0s !important; }
+  .sample-bar { transition-duration: .01ms !important; }
+}
+.pointer-aura {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: clamp(17rem, 38vw, 27rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 42%, rgba(155, 213, 181, .2), transparent 38%),
+    radial-gradient(circle at 60% 58%, rgba(145, 137, 226, .13), transparent 62%),
+    radial-gradient(circle, rgba(223, 150, 139, .07), transparent 72%);
+  filter: blur(26px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-1000px, -1000px, 0) translate(-50%, -50%);
+  transition: opacity .3s ease;
+  will-change: transform, opacity;
+}
+.pointer-aura.is-visible { opacity: .48; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pointer-aura { display: none; }
+}
+.reading-progress {
+  position: fixed;
+  z-index: 2100;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  pointer-events: none;
+}
+.reading-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--purple), var(--coral));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .12s linear;
+  will-change: transform;
+}
+#title-block-header .hero-copy > * {
+  animation: hero-enter .7s cubic-bezier(.2, .7, .25, 1) both;
+}
+#title-block-header .hero-copy > :nth-child(2) { animation-delay: .08s; }
+#title-block-header .hero-copy > :nth-child(3) { animation-delay: .16s; }
+#title-block-header .hero-copy > :nth-child(4) { animation-delay: .24s; }
+#title-block-header .hero-art {
+  animation: hero-enter .85s .12s cubic-bezier(.2, .7, .25, 1) both;
+}
+@keyframes hero-enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.reveal.is-visible { animation-delay: var(--reveal-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress span { transition: none; }
+}
+
+/* Responsive layout refinements */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { max-width: 100%; }
+html { overflow-x: clip; }
+
+#quarto-content,
+.quarto-container,
+main.content,
+#quarto-document-content {
+  min-width: 0;
+}
+
+#quarto-document-content { width: 100%; }
+
+img, video, canvas, svg { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+a { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  #title-block-header .hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { min-height: 270px; }
+  .campus-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+  #quarto-header .container-fluid { gap: .35rem; padding-inline: .65rem; }
+  .quarto-page-breadcrumbs { min-width: 0; overflow: hidden; }
+  #title-block-header {
+    margin: 1rem 0 1.5rem;
+    padding: clamp(1.35rem, 6vw, 2rem) clamp(1rem, 5vw, 1.5rem);
+  }
+  #title-block-header h1.title { font-size: clamp(2.2rem, 12vw, 3.8rem); }
+  #title-block-header .hero-layout { gap: .25rem; }
+  #title-block-header .description { margin-top: 1rem; }
+  .hero-byline { gap: .45rem .7rem; margin-top: 1.25rem; }
+  .hero-cta, .campus-map-link, .sample-button { min-height: 44px; }
+  .hero-art { min-height: 250px; margin-top: 0; }
+  .name-marquee { margin-bottom: 1.8rem; }
+  .name-marquee-group { gap: 1.2rem; padding-inline: 1.2rem; }
+  #kata-pengantar > p:first-of-type { margin-bottom: 1.4rem; }
+  .sampling-lab { margin: 1.5rem 0 2rem; }
+  .campus-illustration-link { min-height: 230px; }
+  .itsb-brand-card { gap: .65rem; padding: .7rem; }
+  .itsb-logo { width: clamp(76px, 25vw, 112px); }
+  .page-navigation .pagination-link { min-width: 0; }
+}
+
+@media (max-width: 420px) {
+  body { line-height: 1.65; }
+  #title-block-header { border-radius: 18px; }
+  #title-block-header .quarto-title::before { font-size: .58rem; letter-spacing: .08em; }
+  .hero-art { min-height: 225px; }
+  .hero-book-toggle { transform: scale(.88); }
+  .hero-data-chip { padding: .45rem .6rem; font-size: .64rem; }
+  .hero-data-chip strong { font-size: .8rem; }
+  .campus-illustration-note { right: .75rem; bottom: 2.5rem; }
+  .campus-art-caption { right: .75rem; left: .75rem; font-size: .72rem; }
+  #penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran {
+    padding: 1.2rem;
+  }
+}
+
+#penulis { text-align: center; }
+#penulis h2 { text-align: center; }
+.author-card {
+  max-width: 680px;
+  grid-template-columns: 150px minmax(0, 420px);
+  justify-content: center;
+  margin: 1.5rem auto 0;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid rgba(155, 213, 181, .15);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(155, 213, 181, .055), rgba(169, 155, 216, .045));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035);
+  transform-style: preserve-3d;
+}
+.author-card figure { transform: translateZ(22px); }
+.author-card > div { max-width: 420px; transform: translateZ(14px); }
+.author-card .author-portrait {
+  box-shadow: 0 16px 30px rgba(0, 0, 0, .3);
+  transition: transform .4s cubic-bezier(.2, .7, .25, 1), box-shadow .4s ease;
+}
+.author-card .author-portrait:hover {
+  box-shadow: 0 22px 38px rgba(0, 0, 0, .36);
+  transform: perspective(700px) rotateY(-7deg) rotateX(3deg) translateY(-4px);
+}
+.tilt-surface {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform-style: preserve-3d;
+  transition: transform .32s cubic-bezier(.2, .7, .25, 1), box-shadow .32s ease, border-color .32s ease;
+}
+.tilt-surface.is-tilting {
+  transform: perspective(1300px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+}
+.scroll-depth {
+  position: relative;
+  isolation: isolate;
+}
+.scroll-depth::after {
+  position: absolute;
+  z-index: -1;
+  right: clamp(1.2rem, 4vw, 2.4rem);
+  bottom: 1.2rem;
+  width: clamp(5rem, 10vw, 8rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(155, 213, 181, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1rem rgba(155, 213, 181, .025), inset 0 0 26px rgba(155, 213, 181, .035);
+  content: "";
+  opacity: .8;
+  pointer-events: none;
+  transform: translate3d(0, var(--scroll-shift, 0px), 0) rotateX(68deg) rotateZ(-18deg);
+}
+
+@media (max-width: 700px) {
+  .author-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+  .author-card figure { justify-self: center; }
+  .author-card > div { justify-self: center; }
+  .author-card .author-portrait:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-surface { transition: none; }
+  .tilt-surface.is-tilting { transform: none; }
+  .author-card figure, .author-card > div { transform: none; }
+  .scroll-depth::after { transform: none; }
+  .reveal.is-visible { animation: none; }
+  html.has-reveal .reveal:not(.is-visible) { opacity: 1; filter: none; transform: none; }
+}
+
+</style>
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<div class="pointer-aura" aria-hidden="true"></div>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Kata Pengantar</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Praktikum Statistika</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Tugas-Statistika.pdf" title="Pratinjau PDF" class="quarto-navigation-tool px-1" aria-label="Pratinjau PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="./epub-reader.html" title="Pratinjau EPUB" class="quarto-navigation-tool px-1" aria-label="Pratinjau EPUB"><i class="bi bi-journal"></i></a>
+    <a href="https://github.com/orizasyatifa/template_repository.git" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Kata Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/bab-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Populasi Simulasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/bab-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Distribusi Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/bab-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pengujian Hipotesis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references/referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#kata-pengantar" id="toc-kata-pengantar" class="nav-link active" data-scroll-target="#kata-pengantar">Kata Pengantar</a>
+  <ul class="collapse">
+  <li><a href="#penulis" id="toc-penulis" class="nav-link" data-scroll-target="#penulis">Penulis</a></li>
+  <li><a href="#kampus-itsb" id="toc-kampus-itsb" class="nav-link" data-scroll-target="#kampus-itsb">Kampus ITSB</a></li>
+  <li><a href="#ucapan-terima-kasih" id="toc-ucapan-terima-kasih" class="nav-link" data-scroll-target="#ucapan-terima-kasih">Ucapan Terima Kasih</a></li>
+  <li><a href="#masukan-saran" id="toc-masukan-saran" class="nav-link" data-scroll-target="#masukan-saran">Masukan &amp; Saran</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/orizasyatifa/template_repository.git/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/orizasyatifa/template_repository.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="hero-layout">
+<div class="hero-copy">
+<div class="quarto-title">
+<h1 class="title">Praktikum <span class="title-accent">Statistika</span></h1>
+</div>
+
+<div>
+  <div class="description">
+    Catatan belajar statistika dari sudut pandang mahasiswa Sains Data—disusun bertahap, dengan contoh yang bisa langsung dicoba menggunakan R.
+  </div>
+</div>
+
+<div class="hero-byline">
+  <span class="hero-byline-label">Disusun oleh</span>
+  <span class="hero-author">Oriza Syatifa</span>
+  <span class="hero-date">28 November 2026</span>
+</div>
+<a class="hero-cta" href="./chapters/bab-1.html">Mulai membaca <span aria-hidden="true">→</span></a>
+</div>
+<div class="hero-art">
+  <div class="hero-orbit" aria-hidden="true"></div>
+  <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+  <button class="hero-book-toggle" type="button" aria-label="Buka buku Praktikum Statistika" aria-expanded="false">
+    <div class="hero-book-float">
+      <div class="book-shadow"></div>
+      <div class="hero-book">
+        <div class="book-back"></div>
+        <div class="book-pages"></div>
+        <div class="book-spine"></div>
+        <div class="book-spread" aria-hidden="true">
+          <div class="book-spread-left">
+            <span>01 / SIMULASI</span>
+            <strong>Mulai dari populasi</strong>
+            <p>30 data pengamatan</p>
+          </div>
+          <div class="book-spread-right">
+            <span>CONTOH R</span>
+            <div class="book-spread-chart">
+              <i style="--bar-height: 23px"></i>
+              <i style="--bar-height: 42px"></i>
+              <i style="--bar-height: 31px"></i>
+              <i style="--bar-height: 54px"></i>
+              <i style="--bar-height: 37px"></i>
+            </div>
+            <code>mean(x)</code>
+          </div>
+        </div>
+        <div class="book-front">
+          <span class="book-kicker">CATATAN BELAJAR</span>
+          <strong class="book-title">Praktikum Statistika</strong>
+          <div class="book-chart">
+            <span style="--bar-height: 15px"></span>
+            <span style="--bar-height: 25px"></span>
+            <span style="--bar-height: 19px"></span>
+            <span style="--bar-height: 32px"></span>
+            <span style="--bar-height: 23px"></span>
+          </div>
+          <span class="book-note">konsep · data · R</span>
+        </div>
+      </div>
+    </div>
+  </button>
+  <span class="book-hint" aria-hidden="true">Tekan buku untuk membuka</span>
+  <div class="hero-data-chip hero-data-chip-one" aria-hidden="true"><strong>n = 30</strong>data sampel</div>
+  <div class="hero-data-chip hero-data-chip-two" aria-hidden="true"><strong>R + statistik</strong>belajar bertahap</div>
+</div>
+</div>
+
+</header>
+
+<div class="name-marquee" role="img" aria-label="Pita bergerak: Oriza Syatifa">
+  <div class="name-marquee-track" aria-hidden="true">
+    <div class="name-marquee-group">
+      <span class="name-marquee-name">Oriza Syatifa</span>
+      <span class="name-marquee-detail">SAINS DATA</span>
+      <span class="name-marquee-name">Oriza Syatifa</span>
+      <span class="name-marquee-detail">STATISTIKA · R</span>
+    </div>
+    <div class="name-marquee-group">
+      <span class="name-marquee-name">Oriza Syatifa</span>
+      <span class="name-marquee-detail">SAINS DATA</span>
+      <span class="name-marquee-name">Oriza Syatifa</span>
+      <span class="name-marquee-detail">STATISTIKA · R</span>
+    </div>
+  </div>
+</div>
+
+<section id="kata-pengantar" class="level1 unnumbered">
+<h1 class="unnumbered">Kata Pengantar</h1><p><img src="images/Cover.png" title="Praktikum Statistika" alt="Sampul eBook Praktikum Statistika" class="quarto-cover-image nolightbox img-fluid"></p>
+<p>Puji syukur saya panjatkan kepada Tuhan Yang Maha Esa karena eBook <strong>Praktikum Statistika</strong> ini dapat diselesaikan sebagai bagian dari tugas mata kuliah Statistika.</p>
+<p>Materi disusun bertahap, dari simulasi populasi dan distribusi sampling hingga pengujian hipotesis. Contoh dan kode R disertakan agar konsep yang dibahas dapat langsung dicoba.</p>
+<p>eBook ini dibuat menggunakan Quarto. Kode R dijalankan langsung di dalam dokumen, sehingga proses analisis dan hasilnya dapat dibaca berdampingan.</p>
+<p>Terima kasih kepada Bapak Bakti Siregar, M.Sc., CDS., selaku dosen pengampu yang telah membimbing saya.</p>
+<p>Catatan ini masih dapat diperbaiki. Saya terbuka terhadap kritik dan saran; semoga eBook ini bermanfaat untuk teman-teman yang sedang belajar statistika.</p>
+<p><strong>Oriza Syatifa</strong><br>
+Penulis</p>
+<aside class="sampling-lab" aria-labelledby="sampling-lab-title">
+  <div class="sampling-lab-copy">
+    <span class="sampling-lab-kicker">LAB MINI / DISTRIBUSI SAMPLING</span>
+    <h2 id="sampling-lab-title">Ambil sampel, lihat rata-ratanya berubah.</h2>
+    <p>Ambil 5 nilai dari populasi ilustrasi berisi 30 data. Ulangi untuk melihat bagaimana rata-rata sampel bervariasi.</p>
+    <div class="sampling-lab-meta">
+      <span>Ukuran populasi <strong>N = 30</strong></span>
+      <span>Rata-rata populasi <strong id="population-mean">—</strong></span>
+    </div>
+    <button class="sample-button" type="button" aria-controls="sampling-chart">Ambil sampel</button>
+    <p class="sample-result" role="status" aria-live="polite">Belum ada sampel. Tekan tombol untuk mencoba.</p>
+  </div>
+  <div id="sampling-chart" class="sample-chart" aria-hidden="true">
+    <span class="sample-chart-label">NILAI ILUSTRASI · SKALA 0–100</span>
+    <div class="sample-bars">
+      <div class="sample-slot"><span class="sample-value">—</span><span class="sample-bar"></span><span class="sample-index">01</span></div>
+      <div class="sample-slot"><span class="sample-value">—</span><span class="sample-bar"></span><span class="sample-index">02</span></div>
+      <div class="sample-slot"><span class="sample-value">—</span><span class="sample-bar"></span><span class="sample-index">03</span></div>
+      <div class="sample-slot"><span class="sample-value">—</span><span class="sample-bar"></span><span class="sample-index">04</span></div>
+      <div class="sample-slot"><span class="sample-value">—</span><span class="sample-bar"></span><span class="sample-index">05</span></div>
+    </div>
+  </div>
+</aside>
+<section id="penulis" class="level2">
+<h2 class="anchored" data-anchor-id="penulis">Penulis</h2>
+<div class="author-card">
+<figure class="figure">
+<img src="images/author/orizaa.jpeg" alt="Potret Oriza Syatifa" class="author-portrait img-fluid figure-img">
+<figcaption>Oriza Syatifa</figcaption>
+</figure>
+<div>
+<a class="author-name-link" href="https://www.linkedin.com/in/oriza-syatifa-46826a440/">Oriza Syatifa</a>
+<p class="author-bio">Mahasiswa Program Studi Sains Data di ITSB angkatan 2026. Situs ini memuat catatan praktikum statistika dan contoh analisis menggunakan R.</p>
+<a class="social-link" href="https://github.com/orizasyatifa">Lihat GitHub <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
+<section id="kampus-itsb" class="level2">
+<h2 class="anchored" data-anchor-id="kampus-itsb">Kampus ITSB</h2>
+<p>Institut Teknologi Sains Bandung (ITSB) berada di Kota Deltamas, Cikarang Pusat, Kabupaten Bekasi, Jawa Barat.</p>
+<div class="campus-layout">
+<a class="campus-illustration-link" href="https://www.itsb.ac.id/page/gedung-kuliah" target="_blank" rel="noopener" aria-label="Buka halaman gedung kuliah di situs resmi ITSB">
+<div class="campus-scene" aria-hidden="true">
+  <div class="campus-ground"></div>
+  <div class="campus-building-small"></div>
+  <div class="campus-building-model">
+    <div class="campus-building-side"></div>
+    <div class="campus-building-front">
+      <strong>ITSB</strong>
+      <div class="campus-window-grid">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="campus-building-roof"></div>
+  </div>
+  <div class="campus-tree"></div>
+  <div class="campus-pin"><span>ITSB</span></div>
+</div>
+<span class="campus-art-caption">KAMPUS ITSB · KOTA DELTAMAS</span>
+<span class="campus-illustration-note">Ilustrasi 3D · Cikarang Pusat</span>
+</a>
+<div class="campus-info">
+<div class="itsb-brand-card">
+<img class="itsb-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Logo_Institut_Teknologi_Sains_Bandung.png" alt="Logo Institut Teknologi Sains Bandung" loading="lazy">
+<div class="itsb-brand-copy"><strong>Institut Teknologi Sains Bandung</strong>ITSB · Cikarang Pusat</div>
+</div>
+<p class="campus-address"><strong>Kota Deltamas</strong>Cikarang Pusat, Kabupaten Bekasi,<br>Jawa Barat, Indonesia</p>
+<a class="campus-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Institut+Teknologi+Sains+Bandung+Cikarang+Pusat" target="_blank" rel="noopener">Lihat lokasi kampus <span aria-hidden="true">↗</span></a>
+<p class="image-credit">Info gedung: <a href="https://www.itsb.ac.id/page/gedung-kuliah" target="_blank" rel="noopener">situs resmi ITSB</a>. Logo: <a href="https://commons.wikimedia.org/wiki/File:Logo_Institut_Teknologi_Sains_Bandung.png" target="_blank" rel="noopener">VidiDhemas21</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+</div>
+</div>
+</section>
+<section id="ucapan-terima-kasih" class="level2">
+<h2 class="anchored" data-anchor-id="ucapan-terima-kasih">Ucapan Terima Kasih semuanya yang telah membaca </h2>
+<p>Proses penulisan eBook ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:</p>
+<ul>
+<li><strong>Keluarga</strong> yang selalu memberikan dukungan moral dan semangat tanpa henti.</li>
+<li><strong>Rekan-rekan dan Kolaborator</strong> yang telah memberikan masukan, saran, dan kritik yang konstruktif.</li>
+<li>Institusi dan Organisasi, Khususnya <strong><a href="https://itsb.ac.id/">ITSB</a></strong> yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.</li>
+</ul>
+<p>Saya berharap eBook ini dapat menjadi referensi yang bermanfaat, memberikan inspirasi serta pengetahuan baru, dan membantu pembaca memahami statistika dengan lebih percaya diri.</p>
+</section>
+<section id="masukan-saran" class="level2">
+<h2 class="anchored" data-anchor-id="masukan-saran">Masukan &amp; Saran</h2>
+<p>Masukan dan tanggapan Anda sangat berarti untuk membantu saya menyempurnakan eBook ini. Silakan hubungi saya melalui email:</p>
+<p><strong>Email:</strong> <a href="mailto:orizasyatifa1132008@gmail.com">orizasyatifa1132008@gmail.com</a></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
+
+  if (link.classList.contains("quarto-navigation-tool")) {
+
+    return;
+
+  }
+
+
+
+  window.tippy(link, {
+
+    content: link.href,
+
+    placement: "top",
+
+    maxWidth: 480,
+
+  });
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and giposition it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/bab-1.html" class="pagination-link" aria-label="Populasi Simulasi">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Populasi Simulasi</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/orizasyatifa/template_repository.git/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/orizasyatifa/template_repository.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div></div></footer><script src="site_libs/quarto-html/zenscroll-min.js"></script>
+<script>
+(() => {
+  document.querySelectorAll(".quarto-cover-image, .author-portrait, .itsb-logo").forEach((image) => {
+    const showFallback = () => {
+      image.hidden = true;
+      if (image.classList.contains("quarto-cover-image")) {
+        image.parentElement.classList.add("cover-missing");
+      } else if (image.classList.contains("author-portrait")) {
+        image.closest("figure").classList.add("image-missing");
+      } else {
+        image.closest(".itsb-brand-card").classList.add("logo-missing");
+      }
+    };
+
+    image.addEventListener("error", showFallback, { once: true });
+    if (image.complete && image.naturalWidth === 0) {
+      showFallback();
+    }
+  });
+
+  const book = document.querySelector(".hero-book");
+  const bookToggle = document.querySelector(".hero-book-toggle");
+  const bookHint = document.querySelector(".book-hint");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pointerAura = document.querySelector(".pointer-aura");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const readingProgress = document.querySelector(".reading-progress span");
+  const scrollDepthItems = document.querySelectorAll(
+    ".sampling-lab, #penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran"
+  );
+  const sampleButton = document.querySelector(".sample-button");
+  const sampleBars = document.querySelectorAll(".sample-slot");
+  const sampleResult = document.querySelector(".sample-result");
+  const populationMean = document.querySelector("#population-mean");
+
+  if (!motionPreference.matches) {
+    scrollDepthItems.forEach((item) => item.classList.add("scroll-depth"));
+  }
+
+  if (readingProgress || scrollDepthItems.length) {
+    let progressFrame = 0;
+    const updateReadingProgress = () => {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0
+        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+        : 0;
+      if (readingProgress) {
+        readingProgress.style.transform = `scaleX(${progress})`;
+      }
+
+      if (!motionPreference.matches) {
+        scrollDepthItems.forEach((item) => {
+          const bounds = item.getBoundingClientRect();
+          const centerOffset = (bounds.top + bounds.height / 2 - window.innerHeight / 2)
+            / window.innerHeight;
+          const depth = Math.max(-1, Math.min(1, centerOffset));
+          item.style.setProperty("--scroll-shift", `${-depth * 34}px`);
+        });
+      }
+
+      progressFrame = 0;
+    };
+    const scheduleProgressUpdate = () => {
+      if (!progressFrame) {
+        progressFrame = window.requestAnimationFrame(updateReadingProgress);
+      }
+    };
+
+    window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
+    window.addEventListener("resize", scheduleProgressUpdate, { passive: true });
+    scheduleProgressUpdate();
+  }
+
+  if (pointerAura && finePointer.matches && !motionPreference.matches) {
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let animationFrame = 0;
+    let hasPointerPosition = false;
+
+    const followPointer = () => {
+      pointerX += (targetX - pointerX) * .14;
+      pointerY += (targetY - pointerY) * .14;
+      pointerAura.style.transform =
+        `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+
+      if (Math.abs(targetX - pointerX) > .25 || Math.abs(targetY - pointerY) > .25) {
+        animationFrame = window.requestAnimationFrame(followPointer);
+      } else {
+        animationFrame = 0;
+      }
+    };
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") {
+        return;
+      }
+
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!hasPointerPosition) {
+        pointerX = targetX;
+        pointerY = targetY;
+        hasPointerPosition = true;
+      }
+
+      pointerAura.classList.add("is-visible");
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(followPointer);
+      }
+    });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+      pointerAura.classList.remove("is-visible");
+    });
+  }
+
+  if (sampleButton && sampleBars.length && sampleResult && populationMean) {
+    const population = [
+      48, 52, 55, 58, 61, 62, 64, 65, 66, 67,
+      68, 68, 69, 70, 71, 72, 73, 74, 75, 76,
+      78, 79, 80, 82, 84, 86, 88, 91, 94, 98
+    ];
+    const formatMean = new Intl.NumberFormat("id-ID", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    });
+    const mean = population.reduce((total, value) => total + value, 0) / population.length;
+    populationMean.textContent = formatMean.format(mean);
+
+    sampleButton.addEventListener("click", () => {
+      const shuffled = [...population];
+      for (let index = 0; index < sampleBars.length; index += 1) {
+        const swapIndex = index + Math.floor(Math.random() * (shuffled.length - index));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+      }
+
+      const sample = shuffled.slice(0, sampleBars.length);
+      sample.forEach((value, index) => {
+        sampleBars[index].querySelector(".sample-value").textContent = String(value);
+        sampleBars[index].querySelector(".sample-bar").style.height = `${value * 1.15}px`;
+      });
+
+      const sampleMean = sample.reduce((total, value) => total + value, 0) / sample.length;
+      sampleResult.textContent =
+        `Sampel: ${sample.join(", ")}. Rata-rata sampel (x̄) = ${formatMean.format(sampleMean)}.`;
+      sampleButton.textContent = "Ambil sampel lagi";
+    });
+  }
+
+  if (book && bookToggle) {
+    bookToggle.addEventListener("click", () => {
+      const isOpen = book.classList.toggle("is-open");
+      bookToggle.setAttribute("aria-expanded", String(isOpen));
+      bookToggle.setAttribute(
+        "aria-label",
+        `${isOpen ? "Tutup" : "Buka"} buku Praktikum Statistika`
+      );
+      if (bookHint) {
+        bookHint.textContent = isOpen ? "Tekan buku untuk menutup" : "Tekan buku untuk membuka";
+      }
+    });
+  }
+
+  if (book && !motionPreference.matches) {
+    const scene = book.closest(".hero-art");
+    scene.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") {
+        return;
+      }
+      const bounds = scene.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      book.style.setProperty("--book-tilt-x", `${-8 + (0.5 - y) * 12}deg`);
+      book.style.setProperty("--book-tilt-y", `${-25 + (x - 0.5) * 20}deg`);
+    });
+    scene.addEventListener("pointerleave", () => {
+      book.style.setProperty("--book-tilt-x", "-8deg");
+      book.style.setProperty("--book-tilt-y", "-25deg");
+    });
+  }
+
+  if (finePointer.matches && !motionPreference.matches) {
+    document.querySelectorAll(
+      ".sampling-lab, #penulis, #kampus-itsb, #ucapan-terima-kasih, #masukan-saran"
+    ).forEach((surface) => {
+      surface.classList.add("tilt-surface");
+      surface.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") {
+          return;
+        }
+
+        const bounds = surface.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        surface.style.setProperty("--tilt-x", `${(0.5 - y) * 4}deg`);
+        surface.style.setProperty("--tilt-y", `${(x - 0.5) * 4}deg`);
+        surface.classList.add("is-tilting");
+      });
+      surface.addEventListener("pointerleave", () => {
+        surface.classList.remove("is-tilting");
+        surface.style.setProperty("--tilt-x", "0deg");
+        surface.style.setProperty("--tilt-y", "0deg");
+      });
+    });
+  }
+
+  const revealItems = document.querySelectorAll(
+    "#kata-pengantar > h1, #kata-pengantar > p, .sampling-lab, #penulis, #penulis .author-card, " +
+    "#kampus-itsb, #kampus-itsb .campus-illustration-link, #kampus-itsb .campus-info, " +
+    "#ucapan-terima-kasih, #ucapan-terima-kasih li, #masukan-saran, .page-navigation"
+  );
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
+
+  document.documentElement.classList.add("has-reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      } else {
+        entry.target.classList.remove("is-visible");
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+  revealItems.forEach((item, index) => {
+    item.style.setProperty("--reveal-delay", `${(index % 5) * 85}ms`);
+    item.classList.add("reveal");
+    observer.observe(item);
+  });
+})();
+</script>
+</body></html>

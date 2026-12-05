@@ -274,6 +274,7 @@ window.Quarto = {
   <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">4.9</span> Glosarium Istilah</a></li>
   <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">4.10</span> Rangkuman dan Kesimpulan</a></li>
   <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">4.11</span> Referensi Pendukung</a></li>
+  <li><a href="#interpretasi" id="toc-interpretasi" class="nav-link" data-scroll-target="#interpretasi"><span class="header-section-number">4.12</span> Interpretasi</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/orizasyatifa/template_repository.git/edit/main/chapters/bab-3.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/orizasyatifa/template_repository.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
@@ -1521,6 +1522,17 @@ mean of x
 <li>Cohen, J. (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Lawrence Erlbaum.</li>
 <li>Dokumentasi resmi R: <code>?t.test</code>, <code>?qt</code>, <code>?qqnorm</code>, <code>?sleep</code>, <code>?ToothGrowth</code> (dapat diakses langsung di R/RStudio).</li>
 </ul>
+</section>
+<section id="interpretasi" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="interpretasi"><span class="header-section-number">4.12</span> Interpretasi</h2>
+<p>Uji z satu sampel (berat kopi) Rata-rata sampel 245,96 g, padahal klaimnya 250 g. Nilai z = -4,04 artinya selisihnya sudah sekitar 4 kali standard error, dan p-value 0,0001 jauh di bawah 0,05. Jadi hampir mustahil selisih sebesar ini cuma kebetulan, dan mesinnya kemungkinan memang mengisi kurang dari 250 g.</p>
+<p>Uji z dua sampel (Bandung vs Surabaya) Rata-rata belanja Bandung memang lebih tinggi sekitar Rp 11.300, tapi p = 0,179 (lebih dari 0,05). Selang kepercayaannya juga masih mencakup 0 (dari -5.162 sampai 27.674). Jadi belum ada cukup bukti bahwa kedua kota beda, dan selisih di sampel itu bisa saja cuma kebetulan.</p>
+<p>Uji t satu sampel (waktu penyelesaian tiket) Rata-rata sampel 25,72 jam, sedangkan targetnya maksimal 24 jam. Dengan t = 2,36 dan p = 0,0152, hasilnya signifikan, jadi targetnya memang terlampaui. Selang kepercayaannya (24,18–27,26 jam) seluruhnya di atas 24. Artinya kita cukup yakin rata-rata sebenarnya melebihi target, walaupun lebihnya bisa kecil (0,2 jam) atau lumayan (3,3 jam).</p>
+<p>Uji t independen (A/B checkout) Desain baru rata-rata 7,7 detik lebih cepat (65,8 vs 73,5 detik). P-value 0,03 membuat selisihnya signifikan, dan Cohen’s d = 0,6 termasuk efek sedang. Tapi selang kepercayaannya lebar (0,8–14,6 detik), jadi keunggulan desain barunya bisa tipis banget atau cukup besar. Kita belum tahu pastinya.</p>
+<p>Simulasi Welch vs pooled Seharusnya hanya sekitar 5% hasil yang salah menolak <span class="math inline">\(H_0\)</span>. Pooled menolak 25,5% (jauh dari 5%), sedangkan Welch tetap 5,2%. Jadi kalau varians kedua kelompok beda jauh, pakai Welch saja.</p>
+<p>Uji t berpasangan (pelatihan) Rata-rata skor naik 4,58 poin per orang. T = 8,91 dan p ≈ 0,000001, jadi kenaikannya sangat signifikan. Kalau datanya keliru diuji sebagai dua kelompok independen, p-value jadi 0,288 dan kelihatan tidak signifikan. Padahal efeknya nyata, hanya saja tertutup perbedaan kemampuan awal antarkaryawan. Catatan: tanpa kelompok kontrol, kita belum bisa bilang kenaikan itu 100% karena pelatihannya.</p>
+<p>Studi kasus</p>
+<p>Q1: Rata-rata post-test 68, dengan p = 0,9. Belum ada bukti rata-ratanya melewati standar 70. Malah sampelnya sedikit di bawah 70. Q2: Rata-rata naik 11,1 poin dan p-value-nya sangat kecil (&lt; 2,2e-16), jadi pelatihan jelas diikuti kenaikan skor. Q3: Kenaikan luring (13) lebih besar daripada daring (9,5), selisih 3,5 poin dengan p = 0,0306 dan d = 0,65 (sedang). Luring unggul secara signifikan, tapi karena pesertanya tidak diacak, belum bisa disimpulkan bahwa formatnyalah penyebabnya.</p>
 
 
 </section>
