@@ -192,7 +192,7 @@ c(Grand_mean = grand, SST = SST, SSB = SSB, SSW = SSW, SSB_plus_SSW = SSB + SSW)
 
 ```{r}
 #| tbl-cap: "Tabel bantu dekomposisi variasi"
-kable(data.frame(
+knitr::kable(data.frame(
   Metode = names(mean_g), n = as.numeric(n_g), Mean = as.numeric(mean_g),
   Deviasi_ke_grand = as.numeric(mean_g - grand),
   Kontribusi_SSB = as.numeric(n_g * (mean_g - grand)^2),
@@ -228,7 +228,7 @@ tabel_anova <- data.frame(
   F       = c(F_anova, NA, NA),
   p_value = c(p_anova, NA, NA)
 )
-kable(tabel_anova, digits = 4)
+knitr::kable(tabel_anova, digits = 4)
 ```
 
 ```{r}
@@ -362,7 +362,7 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 #| tbl-cap: "Berat per pakan (gram)"
 ck <- chickwts
 ck$feed <- reorder(ck$feed, ck$weight, FUN = median)
-kable(do.call(rbind, tapply(ck$weight, ck$feed, function(v)
+knitr::kable(do.call(rbind, tapply(ck$weight, ck$feed, function(v)
   round(c(n = length(v), Mean = mean(v), SD = sd(v)), 1))))
 ```
 
@@ -422,7 +422,7 @@ oneway.test(weight ~ feed, data = ck)
 tk <- TukeyHSD(model_ck)
 tk_tab <- as.data.frame(tk$feed)
 tk_tab$signifikan <- ifelse(tk_tab$`p adj` <= 0.05, "Ya", "Tidak")
-kable(round(tk_tab[order(tk_tab$`p adj`), 1:4], 3))
+knitr::kable(round(tk_tab[order(tk_tab$`p adj`), 1:4], 3))
 ```
 
 ```{r}
