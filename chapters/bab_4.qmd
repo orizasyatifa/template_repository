@@ -1,5 +1,7 @@
 # Masalah Uji Berganda
 
+makin banyak uji yang kita jalankan, makin besar peluang kita menemukan hasil "signifikan" yang sebenarnya cuma kebetulan.
+
 Jika kita membandingkan $k$ kelompok dengan uji t berpasang-pasangan, banyaknya uji adalah $\binom{k}{2}$, dan peluang setidaknya satu *false positive* (jika semua mean sebenarnya sama) mendekati $1 - (1-\alpha)^{\binom{k}{2}}$.
 
 ```{r}
@@ -82,7 +84,11 @@ vt
 
 # Logika One-Way ANOVA
 
+jadi kita punya satu faktor,misal metode belajar yang punya beberapa taraf "ceramah,diskusi,proyek"nah jadi kita ingin tahu apakah rata rata skor ketiga metode itu sama?uji t hanya bisa membandingkan 2 kelompok,untuk tiga kelompok atau lebih kita memakai ANOVA
+
 ## Hipotesis
+
+semua kelompok sebenarnya punya rata-rata populasi yang sama. Kalau rata-rata sampelnya tampak beda, itu cuma kebetulan
 
 Untuk $k$ kelompok (satu faktor dengan $k$ taraf):
 
@@ -95,6 +101,9 @@ $H_1$ **bukan** "semua mean berbeda". Menolak $H_0$ hanya berarti ada perbedaan 
 :::
 
 ## Antarkelompok vs Dalam Kelompok
+
+Antarkelompok = perbedaan antara kelompok satu dengan kelompok lain.
+Dalam kelompok = perbedaan di dalam satu kelompok itu sendiri.
 
 Perhatikan dua skenario dengan mean kelompok yang sama persis:
 
@@ -644,3 +653,33 @@ Materi ini merangkum topik uji F dan analisis varians satu arah (*F test and one
 - Montgomery, D. C. *Design and Analysis of Experiments*. Wiley (bab tentang eksperimen satu faktor).
 - Buku teks pengantar statistika pada bab *Analysis of Variance*.
 - Dokumentasi resmi R: `?aov`, `?var.test`, `?oneway.test`, `?TukeyHSD`, `?chickwts`, `?PlantGrowth`, `?InsectSprays` (dapat diakses langsung di R/RStudio).
+
+# Interpretasi 
+
+Masalah uji berganda
+Kalau ada 6 kelompok lalu dibandingkan satu-satu, jadi 15 uji t, dan peluang "nemu perbedaan palsu" naik jadi sekitar 54%. Di simulasi (6 kelompok dari populasi yang sama persis), 15 uji t salah menemukan perbedaan 35,3% dari waktu. ANOVA tetap di 5,1%, jadi pas untuk banyak kelompok.
+
+Uji F dua mesin pengisi
+Varians mesin A 60,02 dan mesin B 21,58, jadi A sekitar 2,8 kali lebih bervariasi. F = 2,78 dan p = 0,048 (kurang dari 0,05), jadi konsistensinya beda signifikan dan mesin B lebih konsisten. Tapi p-nya mepet 0,05 dan selang kepercayaan rasionya (1,01–7,16) hampir menyentuh 1, jadi buktinya belum terlalu kuat.
+
+Dua skenario antarkelompok vs dalam kelompok
+Mean kedua skenario sama (60, 65, 70). Di skenario 1 datanya rapat sehingga F = 93,75 dan bedanya jelas banget. Di skenario 2 datanya menyebar lebar sehingga F turun jadi 4,63 (p = 0,0152). Jadi besar atau kecilnya F tergantung seberapa besar selisih mean dibanding sebaran datanya.
+
+ANOVA tiga metode belajar
+Rata-rata skor Ceramah 70, Diskusi 76, dan Proyek 83. F = 17,16 jauh di atas F kritis (3,89), dan p = 0,0003, jadi minimal ada satu metode yang rata-ratanya beda. $\eta^2$ = 0,741, artinya sekitar 74% perbedaan skor bisa dijelaskan oleh metode belajar.
+
+Asumsinya aman: rasio SD cuma 1,2 dan Bartlett p = 0,94. Welch ANOVA juga memberi kesimpulan sama (F = 14,57, p = 0,0022). Kalau ceramah dan diskusi saja yang diuji, $F = t^2$ (7,35) dan p-nya persis sama dengan uji t pooled.
+
+Tukey metode belajar
+Ketiga pasangan berbeda signifikan. Proyek unggul 13 poin dari Ceramah (p = 0,0002) dan 7 poin dari Diskusi (p = 0,021). Diskusi unggul 6 poin dari Ceramah, tapi p = 0,047 dan selang kepercayaannya (0,07–11,9) hampir menyentuh 0. Jadi bedanya ada tapi tipis. Kesimpulannya, Proyek terbaik, lalu Diskusi, lalu Ceramah.
+
+Studi kasus chickwts
+Jenis pakan jelas berpengaruh ke berat ayam: F(5, 65) = 15,37 dan p = 5,94e-10. $\eta^2$ = 0,542, jadi lebih dari separuh variasi berat dijelaskan oleh pakan (efek besar). Rasio SD 1,68 (di bawah 2) dan Welch ANOVA hasilnya sama (p = 1,2e-8), jadi ANOVA biasa aman dipakai.
+
+Dari Tukey, casein (323,6 g) dan sunflower (328,9 g) paling berat dan tidak beda satu sama lain (p = 1). Keduanya beda jauh dari horsebean yang paling ringan (160,2 g). Meatmeal tidak signifikan lawan linseed dan soybean, jadi posisinya "di tengah". Kalau mau memilih pakan, casein atau sunflower sama bagusnya, jadi tinggal pilih yang lebih murah atau gampang didapat.
+
+Latihan PlantGrowth
+ANOVA-nya signifikan (F = 4,85, p = 0,0159) dengan $\eta^2$ = 0,26. Tapi Tukey menunjukkan bedanya hanya antara trt1 dan trt2 (selisih 0,865, p = 0,012). Baik trt1 maupun trt2 tidak beda signifikan dari kontrol (p = 0,39 dan 0,198). Jadi belum ada bukti perlakuan lebih baik daripada tanpa perlakuan. Ini contoh kenapa tidak cukup berhenti di "ANOVA signifikan".
+
+Latihan InsectSprays
+Di skala asli, rasio SD 3,59 (jauh di atas 2), jadi asumsi varians sama dilanggar, yang memang khas data hitungan. Setelah diakar kuadrat, rasionya turun jadi 1,54. Welch ANOVA (p = 8e-12) dan ANOVA pada data hasil akar kuadrat (F = 44,8, p < 2e-16) sama-sama menunjukkan bahwa jenis insektisida berpengaruh sangat nyata ke jumlah serangga.
