@@ -346,6 +346,7 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 
 ```{r}
 #| tbl-cap: "Tukey HSD: semua pasangan pakan"
+model_ck <- aov(weight ~ feed, data = ck)
 tk <- TukeyHSD(model_ck)
 tk_tab <- as.data.frame(tk$feed)
 tk_tab$signifikan <- ifelse(tk_tab$`p adj` <= 0.05, "Ya", "Tidak")
@@ -357,6 +358,13 @@ knitr::kable(round(tk_tab[order(tk_tab$`p adj`), 1:4], 3))
 par(mar = c(5, 12, 3, 2))
 plot(tk, las = 1, cex.axis = 0.7)
 par(mar = c(5, 4, 4, 2) + 0.1)
+```
+```{r}
+#| include: false
+ss <- summary(model_ck)[[1]][["Sum Sq"]]
+eta_ck <- ss[1] / sum(ss)
+sd_pakan <- tapply(ck$weight, ck$feed, sd)
+rasio_ck <- max(sd_pakan) / min(sd_pakan)
 ```
 
 ### Pertanyaan Diskusi dan Jawaban
