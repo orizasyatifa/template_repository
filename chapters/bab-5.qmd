@@ -1,5 +1,7 @@
 # Konsep Desain Faktorial
 
+desain faktorial termasuk bagian dari perancangan percobaan (design of experiments). Fungsinya untuk merencanakan bagaimana data dikumpulkan supaya pengaruh beberapa faktor terhadap suatu respon bisa dianalisis dengan valid dan efisien.
+
 | Istilah | Arti | Contoh iklan |
 |:--|:--|:--|
 | **Variabel dependen** | Variabel numerik yang diukur | *Click-through rate* (CTR, %) |
@@ -595,6 +597,12 @@ Asumsinya kurang aman karena datanya hitungan dan sebarannya timpang antarsel. K
 Self-check
 
 Soal A: derajat bebas dihitung per sumber: A satu kurang dari jumlah tarafnya, B juga, interaksi adalah hasil kali keduanya, dan galat dari jumlah sel dikali ulangan dikurangi satu.
+
+
 Soal B: hanya efek utama yang signifikan, sedangkan interaksinya tidak. Jadi efek utamanya boleh langsung dibaca tanpa syarat.
+
+
 Soal C: rata-rata marginalnya sama semua, jadi kelihatan seperti tidak ada pengaruh. Padahal garisnya bersilangan sempurna, jadi interaksinya kuat. Kalau kita hanya melihat efek utama, kita akan salah menyimpulkan.
+
+
 Soal D: kalau tiap sel hanya berisi satu data, tidak ada ukuran kebisingan acak untuk jadi pembanding. Akibatnya interaksi tidak bisa diuji.
